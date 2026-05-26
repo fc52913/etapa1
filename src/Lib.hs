@@ -178,10 +178,11 @@ backPropagation rate entry target network =
 
 {-
 Treina a rede durante n iterações, com uma taxa
-de aprendizagem e percorrendo os exemplos
-ciclicamente
+de aprendizagem e percorrendo os exemplos ciclicamente.
+Exemplo: length (training 10 0.1 ([[0,0]], [[0]]) redeOrigem) > 0
 -}
 training :: Int -> Double -> ([[Double]], [[Double]]) -> Network -> Network
 training iters lrate (ins, trgs) redeOrigem = 
-    let dados = zip ins trgs
-        -- Bora tentar treinar a primeira epoca com foldl
+    let dados = cycle (zip ins trgs)
+        amostra = take iters dados
+    in foldl (\redeAtual (entr, esp) -> backPropagation lrate entr esp redeAtual) redeOrigem amostra
