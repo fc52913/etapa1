@@ -1,0 +1,51 @@
+name:                etapa1
+version:             0.1.0.0
+github:              "fc52913/etapa1"
+author:              "António C. Cabral"
+maintainer:          "fc52913@alunos.ciencias.ulisboa.pt"
+
+extra-source-files:
+- README.md
+- CHANGELOG.md
+
+description:         Please see the README on GitHub at <https://github.com/fc52913/etapa1#readme>
+
+dependencies:
+- base >= 4.7 && < 5
+- QuickCheck
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+
+executables:
+  etapa1-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - etapa1
+
+tests:
+  etapa1-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - etapa1
